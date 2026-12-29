@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-signed
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/BetV3/platform-infra'
+    targetRevision: main
+    path: apps/hello-signed/overlays/dev
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: hello-signed
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
