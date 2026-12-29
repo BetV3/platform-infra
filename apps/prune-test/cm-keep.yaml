@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keep
+  namespace: prune-test
+data:
+  status: "staying"
