@@ -90,13 +90,6 @@ spec:
         - name: local-path-provisioner
           image: docker.io/rancher/local-path-provisioner:v0.0.37
           imagePullPolicy: IfNotPresent
-          resources:
-            requests:
-              cpu: 50m
-              memory: 64Mi
-            limits:
-              cpu: 200m
-              memory: 256Mi
           command:
             - local-path-provisioner
             - --debug

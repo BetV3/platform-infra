@@ -41,3 +41,23 @@ patches:
             - name: helper-pod
               image: docker.io/library/busybox:1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
               imagePullPolicy: IfNotPresent
+  - target:
+      kind: Deployment
+      name: local-path-provisioner
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: local-path-provisioner
+      spec:
+        template:
+          spec:
+            containers:
+            - name: local-path-provisioner
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 200m
+                  memory: 256Mi
